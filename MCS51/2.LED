@@ -1,0 +1,138 @@
+## LED
+* 中文名：发光二极管
+* 外文名：Light Emitting Diode
+* 简称：LED
+* 用途：照明、广告灯、指引灯、屏幕
+
+
+### 电阻标示法
+102（原理图电阻标注）= 1000 Ω
+* 三位数：前两位有效数，第三位是10的幂，单位Ω
+   103  → 10 × 10³ = 10 kΩ
+    220  → 22 × 10⁰ = 22 Ω
+* 四位精密码：前三位有效数，第四位倍率
+ 1002  → 100 × 10² = 10 kΩ
+* E96 代码（两位数字 + 字母，精密贴片）
+
+### 进制转换
+| 十进制 | 二进制 | 十六进制 | 
+|--|--|--|
+| 0 | 0000 | 0 |
+| 1 | 0001 | 1 |
+| 2 | 0010 | 2 |
+| 3 | 0011 | 3 |
+| 4 | 0100 | 4 |
+| 5 | 0101 | 5 |
+| 6 | 0110 | 6 |
+| 7 | 0111 | 7 |
+| 8 | 1000 | 8 |
+| 9 | 1001 | 9 |
+| 10 | 1010 | A |
+| 11 | 1011 | B |
+| 12 | 1100 | C |
+| 13 | 1101 | D |
+| 14 | 1110 | E |
+| 15 | 1111 | F |
+
+### C51数据类型
+
+| 类型 | 符号 | 关键字 | 所占位数 | 数的表示范围 |
+|-- | -- | -- | --  | -- |
+|整型 | 有 | (signed)int | 16 | -32768~32767   |
+|整型 | 有 | (signed)short| 16 | -32768~32767 |
+|整型 | 有 | (signed)long | 32 |-2147483648~2147483647 |
+|整型 | 无 | unsigned int | 16 | 0~65535 |
+|整型 | 无 | unsigned short int | 16 | 0~65535 |
+|整型 | 无 | unsigned long int | 32 |0~4294967295 |
+|实型 | 有 | float | 32 | 3.4e-38~3.4e38 |
+|实型 | 有 | double | 64 | 1.7e-308~1.7e308 |
+| 字符型 | 有 | char | 8 | -128~127 |
+| 字符型 | 无 | unsigned char | 8 | 0~255 |
+
+### 点亮第一个LED
+通过引脚输出高低电平控制正负极，高电平（1）是正极，低电平（0）是负极。
+```c
+#include <REGX52.H>
+
+void main()
+{
+	P2=0xFE; //1111 1110
+	while(1){}
+	
+}
+```
+### LED闪烁
+```C
+#include <REGX52.H>
+#include <INTRINS.H>
+// 软件延时计算器生成的函数 500毫秒间隔
+void Delay500ms(void)	//@12.000MHz
+{
+	unsigned char data i, j, k;
+
+	_nop_();
+	i = 4;
+	j = 205;
+	k = 187;
+	do
+	{
+		do
+		{
+			while (--k);
+		} while (--j);
+	} while (--i);
+}
+
+void main()
+{
+	while(1)
+	{
+		P2=0xFE;
+		void Delay500ms(void);
+		P2=0xFF;
+		void Delay500ms(void)
+	}
+}
+```
+### LED流水灯
+```C
+#include <REGX52.H>
+
+void Delay1ms(unsigned int xms)	//@11.0592MHz
+{
+	unsigned char data i, j;
+	while(xms){
+		i = 2;
+		j = 15;
+		do
+		{
+			while (--j);
+		} while (--i);
+		xms--;
+	}
+}
+
+
+int main()
+{
+	while(1)
+	{
+		P2=0xFE;
+		Delay1ms(1000);
+		P2=0xFD;
+		Delay1ms(1000);
+		P2=0xFB;
+		Delay1ms(1000);
+		P2=0xF7;
+		Delay1ms(1000);
+		P2=0xEF;
+		Delay1ms(1000);
+		P2=0xDF;
+		Delay1ms(1000);
+		P2=0xBF;
+		Delay1ms(1000);
+		P2=0x7F;
+		Delay1ms(1000);
+	}
+}
+```
